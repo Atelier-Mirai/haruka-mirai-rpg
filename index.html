@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+  index.html ― ゲームのページ
+
+  このページ一枚に、五つの画面（オープニング・地図・村・戦い・エンディング）を全部書いてある。
+  はじめは、オープニングのほかの画面に hidden を付けて隠しておき、
+  Ruby（field.rb・village.rb・game.rb）が、visible で見せたり隠したりして、画面を切り替える。
+
+  Ruby のプログラムは、<head> の <script type="text/ruby"> で読み込む。
+  その前の一行が、ブラウザの中で Ruby を動かす ruby.wasm を読み込む。
+  Ruby のファイルは、上から順に読み込まれる。後のファイルは、前のファイルのメソッドを使う:
+    haruka.rb（画面の部品）→ rules.rb（決まり）→ characters.rb（勇者と魔物）→ world.rb（地図）
+    → sound.rb（音）→ battle.rb（戦い）→ field.rb（地図を歩く）→ village.rb（村）
+    → game.rb（オープニングとエンディング、冒険の書。最後にゲームを始める）
+
+  id="…" は、Ruby から場所を見つけるための名前。show("place", …) のように、Ruby はこの名前で場所を指す。
+  見た目（色・大きさ・並べ方）は、style.css で決める。
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遙かなる未來への旅立ち</title>
+  <!-- ページの紹介と、URL をメッセージで送ったときに出るリンクのカード（OGP）。
+       カードは、送った先のサービスのコンピュータが作るので、og:image は https:// から全部書く。
+       自分で公開するときは、URL を自分のサイトのものに書き換える -->
+  <meta name="description" content="大魔王にとらわれた遙香姫を、勇者 未來が救い出す。ブラウザで遊べる、小さな RPG。プログラムは、すべて Ruby で書いてあります。">
+  <meta property="og:title" content="遙かなる未來への旅立ち">
+  <meta property="og:description" content="大魔王にとらわれた遙香姫を、勇者 未來が救い出す。ブラウザで遊べる、小さな RPG。プログラムは、すべて Ruby で書いてあります。">
+  <meta property="og:image" content="https://haruka-mirai-rpg.netlify.app/images/haruka-mirai-ogp.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <!-- タブの小さな絵（favicon）と、スマートフォンのホーム画面に追加したときの絵。未來が描いたルビーの剣 -->
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@ruby/4.0-wasm-wasi@2.10.1/dist/browser.script.iife.js"></script>
+  <script type="text/ruby" src="haruka.rb"></script>
+  <script type="text/ruby" src="rules.rb"></script>
+  <script type="text/ruby" src="characters.rb"></script>
+  <script type="text/ruby" src="world.rb"></script>
+  <script type="text/ruby" src="sound.rb"></script>
+  <script type="text/ruby" src="battle.rb"></script>
+  <script type="text/ruby" src="field.rb"></script>
+  <script type="text/ruby" src="village.rb"></script>
+  <script type="text/ruby" src="game.rb"></script>
+</head>
+<body>
+  <!-- 題名と、音のボタン。音のボタンは、押すたびに 🔈（消す）と 🔊（鳴らす）が入れかわる -->
+  <header class="title">
+    <h1>🏰 遙かなる未來への旅立ち ⚔️</h1>
+    <button id="sound" aria-label="おと">🔈</button>
+  </header>
+
+  <!-- オープニングの画面。絵を読み込み終わるまで、ボタンは押せない（disabled）。
+       「つづきから」は、冒険の書があるときだけ押せるようになる -->
+  <section id="opening-screen">
+    <!-- 作った二人の自己紹介。HTML だけで書いてあるので、Ruby を読み込んでいるあいだも、すぐに見える -->
+    <div class="intro">
+      <img src="images/haruka-and-mirai.webp" width="960" height="640"
+           alt="魔法使いの衣装のはるかと、旅人の服のみらいが、草原の道に立っている。足もとにスライム、遠くにお城">
+      <p class="talk"><span class="speaker">みらい</span>「はじめまして、みらいです。勇者 未來のモデルは、僕なんです。十四歳の誕生日の贈り物の Mac で、はるかお姉さまに教わりながら、この RPG を作りました。地図も、こうもりやオークの絵も、曲も、自分で作ったんです。遊んでもらえたら、うれしいです！」</p>
+      <p class="talk"><span class="speaker">はるか</span>「はるかよ。遙香姫のモデルは、あたし。みっくんが『こんなことがしたい』を一つずつ叶えて、作り上げた世界なの。ゆっくり楽しんでいってね」</p>
+    </div>
+    <div class="opening-art">
+      <img src="images/demon-king.svg" alt="大魔王">
+      <img src="images/mirai.svg" alt="勇者 未來">
+    </div>
+    <p class="story">大魔王に とらわれた 遙香姫を 救い出すため、勇者 未來は、出発の お城から 旅に 出る。</p>
+    <div class="opening-commands">
+      <button id="start" disabled>はじめから</button>
+      <button id="continue" disabled>つづきから</button>
+    </div>
+    <!-- 準備の文の下のお知らせは、game.rb の show_opening が文と一緒に消す。
+         だから、Ruby が動かなかったとき（index.html をダブルクリックで開いたときなど）だけ、残って見える -->
+    <p id="opening-message">ぼうけんの じゅんびを しています……<!-- release-only --><br>
+      <small>しばらく待っても「はじめから」が押せないときは、index.html をダブルクリックで開いていないか見てください。このページは、ローカルサーバーを起動してから開くと動きます（やり方は README.md の「手元で動かす」）。</small><!-- /release-only --></p>
+  </section>
+
+  <!-- 地図の画面。<pre> は、文字を書いたとおりに並べる要素。絵文字の地図を、改行のとおりに並べるのに使う。
+       下は、左のお知らせ（info）と、右のボタン（controls）の二列。その下に、回復の呪文と薬の欄（actions） -->
+  <section id="map-screen" hidden>
+    <pre id="map" class="map"></pre>
+    <div class="panel">
+      <div class="info">
+        <p id="place"></p>
+        <p id="hero-status"></p>
+        <p id="hero-power"></p>
+        <p id="hero-items"></p>
+        <p id="princess"></p>
+        <p id="event"></p>
+      </div>
+      <div class="controls">
+        <div class="pad">
+          <button id="up">↑</button>
+          <button id="left">←</button>
+          <button id="right">→</button>
+          <button id="down">↓</button>
+        </div>
+        <button id="save">きろくする</button>
+        <button id="new-game">はじめから</button>
+      </div>
+      <div class="actions">
+        <div id="field-magic" class="commands" hidden>
+          <select id="field-spell"></select>
+          <button id="field-cast">となえる</button>
+        </div>
+        <div id="field-medicines" class="commands" hidden>
+          <select id="field-medicine"></select>
+          <button id="field-use">つかう</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 村の画面。家の形のボタンが並ぶ。出発のお城では、王さまと宿屋と出口だけを見せる（village.rb の enter_village）。
+       店の買う欄（shop）と売る欄（sell）は、家を押したときに見せる -->
+  <section id="village-screen" hidden>
+    <div id="houses" class="village">
+      <h2 id="village-name"></h2>
+      <button id="king" class="house" hidden><span>王さま</span></button>
+      <button id="chief" class="house"><span>村長の家</span></button>
+      <button id="weapon-shop" class="house"><span>武器屋</span></button>
+      <button id="buyer" class="house"><span>買取屋</span></button>
+      <button id="inn" class="house"><span>宿屋</span></button>
+      <button id="book-shop" class="house"><span>本屋</span></button>
+      <button id="exit" class="house"><span>出口</span></button>
+    </div>
+    <p id="village-status"></p>
+    <p id="village-items"></p>
+    <div class="actions">
+      <div id="shop" class="commands" hidden>
+        <select id="goods"></select>
+        <button id="buy">かう</button>
+      </div>
+      <div id="sell" class="commands" hidden>
+        <select id="sell-goods"></select>
+        <button id="sell-button">うる</button>
+      </div>
+    </div>
+    <p id="village-message"></p>
+  </section>
+
+  <!-- 戦いの画面。<canvas> に、魔物と勇者と、飛んでいく光を描く（battle.rb）。
+       その下に、魔物と勇者の HP のゲージ（<progress>）、戦いのボタン、戦いの記録（log） -->
+  <section id="battle-screen" hidden>
+    <canvas id="stage" width="480" height="200"></canvas>
+    <div class="field">
+      <div class="card">
+        <p id="enemy-name" class="name">スライム</p>
+        <p id="enemy-hp">HP 80 / 80</p>
+        <progress id="enemy-hp-bar" max="80" value="80"></progress>
+      </div>
+      <div class="card">
+        <p id="hero-name" class="name">勇者 未來</p>
+        <p id="hero-hp">HP 100 / 100</p>
+        <progress id="hero-hp-bar" max="100" value="100"></progress>
+        <p id="hero-mp">MP 20 / 20</p>
+        <progress id="hero-mp-bar" class="mp" max="20" value="20"></progress>
+      </div>
+    </div>
+
+    <div class="battle-commands">
+      <button id="attack">こうげき</button>
+      <button id="escape">にげる</button>
+      <select id="spell"></select>
+      <button id="cast">となえる</button>
+      <select id="medicine"></select>
+      <button id="use">つかう</button>
+      <button id="back">ちずに もどる</button>
+    </div>
+
+    <p id="message">スライムが あらわれた！</p>
+    <ul id="log"></ul>
+  </section>
+
+  <!-- エンディングの画面。旅の記録（ending-record）は、game.rb の record_text が書き込む -->
+  <section id="ending-screen" hidden>
+    <h2>遙香姫を 救い出した！</h2>
+    <p id="ending-record" class="story"></p>
+    <p class="hero-title">遙香姫❤️の勇者 未來</p>
+    <button id="ending-back">ちずに もどる</button>
+  </section>
+
+  <!-- あそびかた。<details> は、<summary> を押すと開いたり閉じたりする要素 -->
+  <details class="help">
+    <summary>あそびかた</summary>
+    <ul>
+      <li>矢印のキーか、↑ ↓ ← → のボタンで歩きます。</li>
+      <li>草地 🍀 と荒れ地 🏜️ では、魔物に出会うことがあります。</li>
+      <li>村 ⛺ に入ると、家を押して、村長の話を聞いたり、宿屋に泊まったり（宿代はレベル × 3 ゴールド）、武器屋と本屋で買い物をしたり、買取屋で使わなくなった装備を売ったりできます。はじめの一冊の本は、半額で買えます。</li>
+      <li>出発のお城 🏰 では、王さまが、次のレベルまでの経験値を教えてくれます。レベルが上がってから会うと、旅費ももらえます。お城の宿屋は、ただで泊まれます。負けると、最後に泊まった宿屋（はじめは出発のお城）で目を覚まします。</li>
+      <li>やくそうは最大 HP の 4 割、ポーションは 7 割を回復します。地図の上でも、戦いの中でも使えます。どこかに、全部回復するエリクサーが一つだけあります。</li>
+      <li>黄色い花 🌼 には、伝説の宝物がねむっています。</li>
+      <li>大魔王との戦いは、さいしゅうけっせんです。にげることも、地図に戻ることもできません。</li>
+      <li>「きろくする」で、冒険の書に記録します。次に開いたとき、「つづきから」を押すと、続きから遊べます。</li>
+      <li>音は、題名の右の 🔈 を押すと鳴ります。鳴っているあいだは、ボタンの白と黒が反転します。もう一度押すと、消えます。</li>
+    </ul>
+  </details>
+
+  <!-- 作った人 -->
+  <footer>
+    <p>作った人：みらい（プログラム・地図・二人の絵・こうもりとオークとワイバーンと家とルビーの剣のアイコンの絵・音楽）、はるか（画面の部品・勇者とスライムたちの絵）</p>
+    <p>ブラウザで Ruby を動かすために、ruby.wasm（MIT ライセンス）を使っています。</p>
+  </footer>
+</body>
+</html>

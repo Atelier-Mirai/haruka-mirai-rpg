@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 310" fill="none">
+  <!-- 戦いの画面では、勇者は右、魔物は左に立つので、絵の左右を反転してある（transform の scale(-1 1)） -->
+  <g transform="translate(280 0) scale(-1 1)">
+  <defs>
+    <linearGradient id="cape" x1="70" y1="130" x2="170" y2="285" gradientUnits="userSpaceOnUse"><stop stop-color="#7c9e9b"/><stop offset="1" stop-color="#4b747b"/></linearGradient>
+    <linearGradient id="coat" x1="100" y1="135" x2="175" y2="235" gradientUnits="userSpaceOnUse"><stop stop-color="#a8c1c6"/><stop offset="1" stop-color="#6b919e"/></linearGradient>
+    <linearGradient id="hair" x1="100" y1="20" x2="170" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#51474a"/><stop offset="1" stop-color="#30383d"/></linearGradient>
+    <linearGradient id="skin" x1="110" y1="60" x2="170" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#ffedce"/><stop offset="1" stop-color="#efc3a1"/></linearGradient>
+    <linearGradient id="blade" x1="199" y1="65" x2="215" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#f9fbf4"/><stop offset="1" stop-color="#b4c7c7"/></linearGradient>
+  </defs>
+  <g stroke="#4c5a57" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M104 132 83 149 66 263 98 284 135 252 174 268 179 149Z" fill="url(#cape)"/>
+    <path d="m99 155-16 102 20 13 20-19" stroke="#b8c8b4" stroke-width="2"/>
+    <path d="m106 214-4 43-9 33 28 1 15-66m2 0 8 65h28l-12-75" fill="#687879"/>
+    <path d="m97 266 27 4-4 20 5 9H80v-10l12-9Zm48 5 25-4 5 17 16 5 1 10h-46Z" fill="#796955" stroke="#635b4d"/>
+    <path d="m110 130-18 18 7 58-6 22 40 9 38-9-9-25 10-54-21-17Z" fill="url(#coat)"/>
+    <path d="m110 137 23 19 20-20-10-8-22 1Z" fill="#eef0d9" stroke="#719098"/>
+    <path d="m102 199 61 1-2 13-58-1Z" fill="#8b7756" stroke="#665f4c"/>
+    <rect x="130" y="200" width="13" height="13" rx="2" fill="#d4ba73" stroke="#8f8357"/>
+    <path d="m96 144-15 20-3 29 16 5 14-38m53-19 15 12 13 35-17 9-19-36" fill="#a2bdc1"/>
+    <path d="m78 187 18 6-2 19-18-4Z" fill="#987e58" stroke="#71664d"/>
+    <path d="m170 182 19-5 6 15-20 9Z" fill="#987e58" stroke="#71664d"/>
+    <ellipse cx="86" cy="213" rx="11" ry="12" fill="url(#skin)" stroke="#a67f62"/>
+    <ellipse cx="185" cy="200" rx="12" ry="11" fill="url(#skin)" stroke="#a67f62"/>
+    <path d="m188 209 11-3-3-31-11 3Z" fill="#897358" stroke="#655a48"/>
+    <path d="m170 180 6-9 17-2 17-10 8 6-19 15Z" fill="#c8b477" stroke="#857951"/>
+    <path d="m187 170-8-76 9-35 14 32 3 71Z" fill="url(#blade)" stroke="#8b9e9b"/>
+    <path d="m189 72 6 89" stroke="#fffef1" stroke-width="2"/>
+    <path d="M121 117h25v22l-12 10-13-11Z" fill="#edc2a0" stroke="#a67f62"/>
+    <ellipse cx="91" cy="92" rx="9" ry="14" fill="#f1c6a5" stroke="#a67f62"/>
+    <ellipse cx="174" cy="92" rx="9" ry="14" fill="#f1c6a5" stroke="#a67f62"/>
+    <path d="M90 76c1-32 83-42 85 0v23c0 26-23 43-42 43S91 124 90 99Z" fill="url(#skin)" stroke="#a67f62"/>
+    <path d="m89 100-9-21 4-18-11-15 22 2-1-19 20 6 15-21 9 18 23-12-3 18 22 7-3 18 12 13-13 28-9-20-9-16-13 19-9-13-18 16-8-11-8 18Z" fill="url(#hair)" stroke="#3a4144"/>
+    <path d="m94 55 21-9 21-6m9 6 18 14" stroke="#8b7a6a" stroke-width="2"/>
+    <path d="m103 84 16-3m29 0 15 4" stroke="#554d44" stroke-width="2"/>
+    <ellipse cx="111" cy="99" rx="10" ry="13" fill="#fff8e5" stroke="#786651" stroke-width="1.5"/>
+    <ellipse cx="154" cy="99" rx="10" ry="13" fill="#fff8e5" stroke="#786651" stroke-width="1.5"/>
+    <ellipse cx="113" cy="100" rx="6" ry="11" fill="#ae7d3d" stroke="none"/>
+    <ellipse cx="152" cy="100" rx="6" ry="11" fill="#ae7d3d" stroke="none"/>
+    <ellipse cx="114" cy="101" rx="3" ry="7" fill="#554532" stroke="none"/>
+    <ellipse cx="151" cy="101" rx="3" ry="7" fill="#554532" stroke="none"/>
+    <circle cx="111" cy="95" r="3" fill="#fffcec" stroke="none"/><circle cx="150" cy="95" r="3" fill="#fffcec" stroke="none"/>
+    <path d="m131 108-2 6 4 1" stroke="#d0a486" stroke-width="1.5"/>
+    <path d="M121 122q12 9 24-1" stroke="#a57962" stroke-width="2"/>
+    <path d="m100 115 5 2m55-2 5-1" stroke="#e7a994" stroke-width="3"/>
+    <path d="m113 132 20 16 18-15-8 22-12-2-15 5Z" fill="#d5c493" stroke="#a49368" stroke-width="2"/>
+  </g>
+  </g>
+</svg>

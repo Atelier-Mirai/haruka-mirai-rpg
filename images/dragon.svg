@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 310" fill="none">
+  <!-- 戦いの画面では、勇者は右、魔物は左に立つので、絵の左右を反転してある（transform の scale(-1 1)） -->
+  <g transform="translate(280 0) scale(-1 1)">
+  <defs><linearGradient id="scales" x1="100" y1="100" x2="170" y2="275" gradientUnits="userSpaceOnUse"><stop stop-color="#a5b48a"/><stop offset="1" stop-color="#647f62"/></linearGradient><linearGradient id="wing" x1="35" y1="105" x2="110" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#d9c28d"/><stop offset="1" stop-color="#b3aa7b"/></linearGradient></defs>
+  <g stroke="#536c55" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m105 183-34-56-42-36 14 65-17 38 43-7 29 35m77-37 23-52 37-37-8 58 28 40-43-5-29 36" fill="url(#wing)"/>
+    <path d="m32 96 49 73-38-9m38 9-11 18m163-86-26 68 24-12m-24 12 5 20" stroke="#8a9570" stroke-width="2"/>
+    <path d="M176 236q45 27 72-18l-1 28q-34 55-80 22" fill="#7f966d"/>
+    <path d="m244 220 15-3-8 19" fill="#d9bb7d"/>
+    <path d="M106 158q-36 46-23 98l-12 30 43 7 23-12 36 12 34-9-17-31q7-46-24-95Z" fill="url(#scales)"/>
+    <path d="M131 160q-30 47-15 95 17 25 49-3 6-51-16-91" fill="#d9cda2" stroke="#94a07c" stroke-width="2"/>
+    <path d="m121 193 36 2m-40 20 45 1m-45 20 46-1" stroke="#b3b38e" stroke-width="2"/>
+    <path d="m100 182-21 30-11 24 24 2 22-35m51-19 23 20 13 30-22 7-22-27" fill="#8ca17a"/>
+    <path d="m67 235 4 10 8-8 8 9 6-8m87 4 4 9 9-11 8 6 1-11" fill="#ede2c1"/>
+    <path d="m87 274-15 12 13 6 8-9 9 11 10-10m63-6 8 13 9-9 10 6 4-8" fill="#ede2c1"/>
+    <path d="m94 120-11-31 26 16m50-5 14-23-2 35" fill="#e4cf9e"/>
+    <path d="M100 107q31-23 61 3l16 25 8 23-22 21-33-2-22-17-23-5-9-19 20-9Z" fill="url(#scales)"/>
+    <path d="m95 112 7-18 12 10m14-4 13-16 9 19" fill="#d4be86"/>
+    <path d="m110 119 21 7-6 11-19-6" fill="#faf2d3"/>
+    <ellipse cx="117" cy="128" rx="4" ry="7" fill="#5b6140" stroke="none"/>
+    <path d="m105 116 28 8" stroke="#5a7054" stroke-width="4"/>
+    <circle cx="88" cy="139" r="2.5" fill="#59704f" stroke="none"/>
+    <path d="m81 153 36 4 14-7" stroke="#536c55" stroke-width="2"/>
+    <path d="m99 157 6 9 5-9" fill="#fff6d9" stroke-width="1.5"/>
+    <path d="m167 157 15 14-12 12m16 52 12 9-10 10" fill="#bdaf78"/>
+    <path d="m54 144-12 4m14 7-9 6" stroke="#d0a16b" stroke-width="2"/>
+  </g>
+  </g>
+</svg>

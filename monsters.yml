@@ -1,0 +1,91 @@
+# monsters.yml ― 魔物の図鑑
+#
+# 魔物ごとの数を、YAML という書き方で並べたファイル。characters.rb が読み込んで、MONSTERS という Hash にする。
+# いちばん左に書いた名前（slime など）が、プログラムの中での魔物の名前（キー）。その下の字下げした行が、魔物の数。
+#   name       … 画面に出す名前
+#   max_hp     … 最大 HP
+#   attack     … こうげきのダメージの [いちばん小さい, いちばん大きい]
+#   breath     … 炎のダメージの [いちばん小さい, いちばん大きい]。炎は、だいたい 3 回に 1 回（characters.rb の BREATH_RATE）
+#   agi        … すばやさ。勇者のすばやさと比べて、どちらが先に動くかと、逃げられるかが決まる
+#   image      … 戦いの画面に出す絵
+#   background … 戦いの画面の背景の絵（大魔王だけ）
+#   exp・gold  … 倒すともらえる経験値とゴールド
+#   drop       … ときどき落とす道具（items.yml の名前）。drop_rate 回に一回くらい落とす
+# どの地域にどの魔物が出るかは、world.rb の ZONES で決める。
+#
+# ■ 数の決め方
+#   勇者と魔物を千回ずつ戦わせるプログラムで、勝つ割合と減る HP を数えて決めた。目当ては次のとおり。
+#   ・弱いうちは倒せない。その地域に合ったレベルと装備なら勝てる（HP は半分くらい減る）。
+#   ・装備を買わなくても、レベルを上げれば追いつける。
+#   ・大魔王は、死力を尽くして、レベル 8 で七、八割、レベル 7 で五割、レベル 6 で二割くらい勝てる。
+#   ・exp は、その地域にいるころの「次のレベルまでの経験値の差 ÷ 5」くらい（五匹くらいでレベルが上がる）。
+#     南東の野と北の火山の魔物は、手ごわいぶん、その 1.5 倍くらい。
+#   ・出会いやすさ（world.rb の ZONES）と合わせて、村に着くころに、村人の言うレベル（3・5・7）になる。
+#   ・agi は、その地域に合ったレベルの勇者より、少し遅い。合ったレベルなら、たいてい先に動けて、逃げられる。
+#     弱いうちに迷いこんでも、運がよければ逃げられる。
+#
+# こうもり・オーク・ワイバーンの絵（png）は、未來がお絵描きソフトで描いた。
+# スライム・森スライム・ドラゴン・大魔王の絵（svg）は、遙香が描いた。
+slime:
+  name: スライム
+  max_hp: 30
+  attack: [16, 20]
+  agi: 6
+  image: images/slime.svg
+  exp: 3
+  gold: 6
+bat:
+  name: こうもり
+  max_hp: 34
+  attack: [18, 22]
+  agi: 12
+  image: images/bat.png
+  exp: 4
+  gold: 8
+forest_slime:
+  name: 森スライム
+  max_hp: 90
+  attack: [42, 48]
+  agi: 16
+  image: images/forest-slime.svg
+  exp: 9
+  gold: 15
+orc:
+  name: オーク
+  max_hp: 120
+  attack: [46, 52]
+  agi: 20
+  image: images/orc.png
+  exp: 13
+  gold: 22
+  drop: red_copper_armor
+  drop_rate: 8
+wyvern:
+  name: ワイバーン
+  max_hp: 200
+  attack: [70, 80]
+  agi: 24
+  image: images/wyvern.png
+  exp: 18
+  gold: 35
+  drop: silver_circlet
+  drop_rate: 6
+dragon:
+  name: ドラゴン
+  max_hp: 260
+  attack: [60, 70]
+  breath: [100, 115]
+  agi: 22
+  image: images/dragon.svg
+  exp: 24
+  gold: 45
+demon_king:
+  name: 大魔王
+  max_hp: 999
+  attack: [70, 90]
+  breath: [150, 190]
+  agi: 20
+  image: images/demon-king.svg
+  background: images/castle-hall.svg
+  exp: 0
+  gold: 0

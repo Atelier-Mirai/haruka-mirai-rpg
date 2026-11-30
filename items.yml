@@ -1,0 +1,120 @@
+# items.yml ― 道具の図鑑
+#
+# 剣・服と鎧・頭の装備・本を、YAML という書き方で並べたファイル。characters.rb が読み込んで、ITEMS という Hash にする。
+# いちばん左に書いた名前（wooden_sword など）が、プログラムの中での道具の名前（キー）。
+#   name      … 画面に出す名前
+#   kind      … 種類。weapon（剣）・armor（服と鎧）・head（頭）・book（本）
+#   power     … 身に着けたときに足す数。剣ならつよさ、服と鎧ならまもり、頭と本ならかしこさ
+#               同じ種類をいくつ持っていても、足すのは、いちばん強い一つのぶんだけ
+#   grow      … 持ち主と一緒に育つ道具（コードの書）。power の代わりに、レベル × grow を足す
+#   spells    … 持っていると覚える呪文（characters.rb の SKILLS の名前）
+#   price     … 値打ち。買うときの値段で、売るときはその半分（割り切れなければ切り捨て）
+#   legendary … true なら伝説の装備。世界に一つしかなく、売れない。値段もない
+#   effect    … 伝説の装備を手に入れたときに知らせる効き目（field.rb の treasure_news が出す）
+# どの村の店にどの品が並ぶかは、village.rb の VILLAGES で決める。
+#
+# ■ 数の決め方
+#   剣と防具は、一つでレベル 1〜2 つ分（レベルが一つ上がると、つよさもまもりも +5。characters.rb の LEVELS）。
+#   伝説の剣と鎧は、レベル 3 つ分（+15）。
+#   本は高級品で、同じ村のいちばん高い装備より高い。そのかわり、手に持つとかしこさが上がり、呪文を覚える。
+#   本の power は、その本を買えるころのコードの書（レベル × 4）と並ぶくらいにしてある。
+#   星のノートとコードの書は、店では買えないので、値段がない（本は売れないので、値段は使わない）。
+wooden_sword:
+  name: 木の剣
+  kind: weapon
+  power: 4
+  price: 30
+bronze_sword:
+  name: 銅の剣
+  kind: weapon
+  power: 7
+  price: 75
+red_copper_sword:
+  name: 赤銅の剣
+  kind: weapon
+  power: 10
+  price: 190   # 魔導書の写本の 300 より安い
+ruby_sword:
+  name: ルビーの剣
+  kind: weapon
+  power: 15   # 伝説の剣。レベル 3 つ分。「白い光」の呪文を教える
+  legendary: true
+  effect: つよさが 15 あがった！
+  spells: [white_light]
+parka:
+  name: パーカー
+  kind: armor
+  power: 2
+  price: 3     # はじめから着ている服。売ると 1 ゴールド（切り捨て）
+travel_clothes:
+  name: 旅人の服
+  kind: armor
+  power: 4
+  price: 40
+leather_armor:
+  name: 革の胸当て
+  kind: armor
+  power: 7
+  price: 90   # 冒険者の手帳の 125 より安い
+red_copper_armor:
+  name: 赤銅の鎧
+  kind: armor
+  power: 10
+  price: 150   # オークの落とし物。店には並ばない。売ると 75
+ruby_armor:
+  name: 紅玉の鎧
+  kind: armor
+  power: 15   # 伝説の鎧。レベル 3 つ分。持っていると、火山を歩けるうえ、歩くたびに HP と MP が回復する（characters.rb の walk）
+  legendary: true
+  effect: まもりが 15 あがった！ 火の山の 上も 歩ける！ 歩くと、HP と MP が 回復する！
+star_bandana:
+  name: 星のバンダナ
+  kind: head
+  power: 3
+  price: 25
+study_hat:
+  name: 学びの帽子
+  kind: head
+  power: 6
+  price: 90
+silver_circlet:
+  name: 銀のサークレット
+  kind: head
+  power: 10
+  price: 150   # ワイバーンの落とし物。店には並ばない。売ると 75
+wisdom_crown:
+  name: 叡智の冠
+  kind: head
+  power: 15   # 伝説の冠。そのうえ、呪文のダメージが 1.5 倍（characters.rb の CROWN_MAGIC）
+  legendary: true
+  effect: かしこさが 15 あがった！ 呪文の 力が 1.5 倍に なった！
+star_note:
+  name: 星のノート
+  kind: book
+  power: 0   # はじめから持っている本。手に持っても、かしこさは上がらない。「ひかりの一撃」を教える
+  spells: [light]
+adventurer_notebook:
+  name: 冒険者の手帳
+  kind: book
+  power: 6   # かしこさ +6（買えるころのコードの書 +4〜+8 と並ぶ）
+  spells: [code_repair]
+  price: 125   # 木漏れ日の村でいちばん高い（革の胸当ては 90）
+grimoire_copy:
+  name: 魔導書の写本
+  kind: book
+  power: 14   # かしこさ +14（買えるころのコードの書 +12〜+16 より少し強い）
+  spells: [fire]
+  price: 300   # 潮風の村でいちばん高い（赤銅の剣は 190）
+ancient_book:
+  name: 古代の書
+  kind: book
+  power: 22   # かしこさ +22（買えるころのコードの書 +20〜+24 と並ぶ）
+  spells: [lightning, astral_restore]
+  price: 500
+code_book:
+  name: コードの書
+  kind: book
+  grow: 4   # 伝説の書。持ち主と一緒に育つ。手に持つと、かしこさ +レベル × 4（Lv 1 で +4、Lv 8 で +32）
+  legendary: true
+  effect: かしこさが、勇者と 一緒に 育つ！ 最大 MP が 10 ふえた！ 呪文の MP が 半分に なった！
+  spells: [genesis_overdrive]

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 310" fill="none">
+  <!-- 戦いの画面では、勇者は右、魔物は左に立つので、絵の左右を反転してある（transform の scale(-1 1)） -->
+  <g transform="translate(280 0) scale(-1 1)">
+  <defs>
+    <linearGradient id="cape" x1="60" y1="110" x2="220" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#5b2a6e"/><stop offset="1" stop-color="#2a1236"/></linearGradient>
+    <linearGradient id="inner" x1="140" y1="120" x2="140" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#b3262f"/><stop offset="1" stop-color="#6e1220"/></linearGradient>
+    <linearGradient id="skin" x1="110" y1="60" x2="170" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#9aa7c9"/><stop offset="1" stop-color="#5f6b93"/></linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1e6c8"/><stop offset="1" stop-color="#b8a47a"/></linearGradient>
+    <radialGradient id="eye"><stop stop-color="#fff3a0"/><stop offset="1" stop-color="#ff5a2a"/></radialGradient>
+  </defs>
+  <ellipse cx="140" cy="296" rx="96" ry="10" fill="#000" opacity=".25"/>
+  <path d="M140 110 L40 292 Q140 270 240 292 Z" fill="url(#cape)" stroke="#1a0b22" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M140 132 L92 290 Q140 278 188 290 Z" fill="url(#inner)" stroke="#3a0a14" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M96 128 Q140 104 184 128 L176 150 Q140 136 104 150 Z" fill="#3d1a4a" stroke="#1a0b22" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M112 74 Q92 30 70 26 Q90 50 98 88 Z" fill="url(#horn)" stroke="#5a4a2e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M168 74 Q188 30 210 26 Q190 50 182 88 Z" fill="url(#horn)" stroke="#5a4a2e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M100 80 Q140 48 180 80 L176 116 Q140 140 104 116 Z" fill="url(#skin)" stroke="#2c3350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110 90 L132 98 L110 102 Z" fill="url(#eye)" stroke="#2c1010" stroke-width="2"/>
+  <path d="M170 90 L148 98 L170 102 Z" fill="url(#eye)" stroke="#2c1010" stroke-width="2"/>
+  <path d="M106 84 L134 92 M174 84 L146 92" stroke="#2c3350" stroke-width="5" stroke-linecap="round"/>
+  <path d="M124 118 Q140 110 156 118" stroke="#2c1010" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 116 L133 124 L136 115 M150 116 L147 124 L144 115" fill="#fff" stroke="#2c1010" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M120 60 L128 44 L140 56 L152 44 L160 60" fill="#e0b84a" stroke="#6b4d12" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="140" cy="54" r="5" fill="#d8433a" stroke="#6b1a12" stroke-width="2"/>
+  <path d="M206 130 L222 300" stroke="#3a2a1a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="204" cy="122" r="16" fill="#7a2bd8" stroke="#2a0b4a" stroke-width="4"/>
+  <circle cx="199" cy="117" r="5" fill="#e3c8ff"/>
+  <path d="M184 150 Q200 140 210 132" stroke="#5f6b93" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

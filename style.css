@@ -1,0 +1,431 @@
+/*
+  style.css ― ゲームの見た目
+
+  遙香が書いた見た目のファイル。index.html の要素の、色・大きさ・並べ方を決める。
+  Ruby は見た目のことを書かない。HP のゲージの色のように、Ruby が変えるのは class の名前だけで、
+  その class がどう見えるかは、ここで決める（rules.rb の hp_color が "green" を返す → progress.green の色）。
+
+  ■ 読み方
+    セレクタ { 決まり; } の形。セレクタは「どの要素に」、中身は「どう見せるか」。
+      body       … ページ全体
+      #map       … id="map" の要素（# は id）
+      .card      … class="card" の要素（. は class）
+      .pad button … class="pad" の中の button
+
+  ■ スマートフォンでも遊べるように
+    地図の字は min(38px, 5vw) の大きさで描く。1vw は画面の幅の 100 分の 1。
+    min は、二つのうち小さいほう。広い画面では 38px、狭い画面では幅に合わせて小さくなる。
+    十字のボタン（.pad）を置き、button の touch-action で、ボタンを続けて押しても画面が拡大されないようにしてある。
+
+  ■ RPG らしい見た目
+    題名は金色の字とこげ茶の影、ボタンと戦いの欄は紺の地と白い枠。
+    ゲージは appearance: none でブラウザの見た目を外して作り直し、残っている部分の色を --bar（CSS の変数）で決める。
+    音のボタンは、鳴っているあいだ filter: invert(1) で白黒を反転する。
+
+  ■ レイヤー（@layer）
+    全体を @layer base に入れ、[hidden] だけを、あとに並べた @layer utility に入れてある。
+    レイヤーの順番は、セレクタの強さより先に効くので、base でどんな display を決めても、hidden を付けた要素は必ず隠れる。
+    どのレイヤーにも入っていない指定は、どのレイヤーより強いので、[hidden] だけをレイヤーに入れると、逆に負けてしまう。
+    だから、全部をどちらかのレイヤーに入れる。
+*/
+
+/* レイヤーの順番。あとに並べたレイヤーほど強い（セレクタの強さより、レイヤーの順番が先に効く） */
+@layer base, utility;
+
+/* 画面の見た目 */
+@layer base {
+  body {
+    font-family: sans-serif;
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 0 16px;
+    background-color: #f7f5ee;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    border: 2px solid #333333;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* 戦いの欄は、RPG の窓のように、紺の地に白い字と白い枠 */
+  .card {
+    padding: 12px;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 0 2px #1d2b53; /* 白い枠の外側に、紺の縁をもう一本 */
+    background-color: #1d2b53;
+    color: #ffffff;
+    text-align: right; /* HP と MP の数は右に寄せる */
+
+    .name {
+      text-align: left; /* 名前は左に寄せる */
+    }
+
+    p {
+      margin: 8px 0 4px;
+    }
+  }
+
+  /* ゲージ。残っていない部分は暗い色、残っている部分は --bar の色で塗る */
+  progress {
+    --bar: #3a9d5d;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    background-color: #0b1230;
+  }
+
+  /* 塗る部分の書き方は、ブラウザごとに違うので、二つ書く（Firefox と、Safari・Chrome） */
+  progress::-moz-progress-bar {
+    border-radius: 6px;
+    background-color: var(--bar);
+  }
+
+  progress::-webkit-progress-bar {
+    border-radius: 6px;
+    background-color: #0b1230;
+  }
+
+  progress::-webkit-progress-value {
+    border-radius: 6px;
+    background-color: var(--bar);
+  }
+
+  /* HP の残りで、ゲージの色を変える（rules.rb の hp_color が class を決める） */
+  progress.green  { --bar: #3a9d5d; }
+  progress.yellow { --bar: #f5c518; }
+  progress.orange { --bar: #f08a24; }
+  progress.red    { --bar: #e03c31; }
+  progress.mp     { --bar: #4d8dff; } /* MP のゲージ */
+
+  /* ボタンの並び。同じ幅で並べて、入りきらなければ次の行へ送る */
+  .commands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10em, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+
+    select,
+    button {
+      min-width: 0;
+      padding: 8px 4px;
+    }
+  }
+
+  /* ボタンも、RPG の窓と同じ紺と白 */
+  button {
+    font-size: 16px;
+    padding: 8px 14px;
+    color: #ffffff;
+    background-color: #1d2b53;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 0 2px #1d2b53;
+    touch-action: manipulation; /* すばやく二回触っても、画面を大きくしない */
+  }
+
+  /* 押せないボタンは、色を薄くする */
+  button:disabled {
+    color: #9aa3c0;
+    background-color: #4a5578;
+    box-shadow: 0 0 0 2px #4a5578;
+  }
+
+  /* 音のボタン。消えているときは白い地。鳴っているときは（class="on"）、白黒を反転する */
+  #sound {
+    background-color: #ffffff;
+    border-color: #1d2b53;
+    box-shadow: none;
+  }
+
+  #sound.on {
+    filter: invert(1);
+  }
+
+  #message {
+    font-weight: bold;
+  }
+
+  /* 戦いの記録は、空白のところで折り返す。改行（\n）のところでも、行を分ける */
+  #message,
+  #log {
+    word-break: keep-all;
+  }
+
+  #log li {
+    white-space: pre-line;
+  }
+
+  /* 題名の右に、音のボタンを置く */
+  .title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+
+    /* 題名は、金色の字に、こげ茶の影 */
+    h1 {
+      font-size: min(32px, 5.4vw);
+      color: #d4a017;
+      text-shadow: 2px 2px 0 #5a3e00;
+    }
+  }
+
+  /* 戦いのボタンを、二列に同じ幅で並べる */
+  .battle-commands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 16px 0;
+
+    button,
+    select {
+      min-width: 0;
+      padding: 8px 4px;
+      font-size: min(16px, 4vw);
+    }
+  }
+
+  /* 左の列と右の列を決めておく。大魔王との戦いで「にげる」を隠しても、ほかのボタンの場所は変わらない */
+  #attack, #spell, #medicine, #back { grid-column: 1; }
+  #escape, #cast, #use { grid-column: 2; }
+
+  .map {
+    font-size: min(38px, 5vw); /* 12 マスを、画面の幅に合わせた大きさで描く */
+    line-height: 1.2;
+    text-align-last: justify;      /* 一行の絵文字を、幅いっぱいに並べる */
+    text-justify: inter-character; /* 字と字のあいだを、同じだけ空ける */
+    background-color: #ffffff;
+    padding: 8px;
+  }
+
+  select {
+    font-size: 16px;
+    padding: 6px;
+    border: 2px solid #1d2b53;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1d2b53;
+  }
+
+  /* 地図の下を、左のお知らせと、右のボタンに分ける。右のボタンは、お知らせの行が増えても動かない */
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .info {
+    min-width: 0; /* 長い選択欄があっても、左の列を広げない */
+    font-size: min(16px, 3.6vw); /* 画面の幅が狭いときは、字を小さくする */
+    word-break: keep-all;        /* 空白のところで折り返す */
+
+    select {
+      max-width: 100%;
+    }
+  }
+
+  /* 地図の画面の呪文と店の欄。二つの列の下に、幅いっぱいに置く */
+  .actions {
+    grid-column: 1 / -1;
+
+    /* 選択欄とボタンの組（呪文・かう・うる）。選択欄は残りの幅いっぱい、ボタンは同じ幅にそろえる */
+    .commands {
+      grid-template-columns: 1fr 5.5em;
+      margin: 0 0 8px;
+    }
+
+    select,
+    button {
+      width: 100%;
+    }
+  }
+
+  .controls {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* 矢印のボタンを、十字に並べる */
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(3, min(56px, 10vw));
+    grid-template-areas:
+      ". up ."
+      "left . right"
+      ". down .";
+    gap: 4px;
+    margin-bottom: 8px;
+
+    button {
+      height: 48px;
+    }
+  }
+
+  #up { grid-area: up; }
+  #left { grid-area: left; }
+  #right { grid-area: right; }
+  #down { grid-area: down; }
+
+  /* オープニングの画面。大魔王と勇者を向かい合わせ、あらすじを RPG の窓に書く */
+  #opening-screen {
+    text-align: center;
+  }
+
+  /* 作った二人の自己紹介（オープニングの画面のいちばん上）。未來が描いた、夢の中の二人の絵と、二人のせりふ */
+  .intro {
+    margin-bottom: 24px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;   /* HTML に width と height を書いておくと、絵が届く前から、その形の場所を空けておける */
+      border-radius: 12px;
+    }
+  }
+
+  /* せりふは、白い地に紺の枠の窓に書く。話す人の名前は、紺の太字 */
+  .talk {
+    margin: 12px 0 0;
+    padding: 12px 16px;
+    border: 2px solid #1d2b53;
+    border-radius: 12px;
+    background-color: #ffffff;
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .speaker {
+    margin-right: 4px;
+    color: #1d2b53;
+    font-weight: bold;
+  }
+
+  .opening-art {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8%;
+
+    img {
+      width: 36%;
+    }
+  }
+
+  .story {
+    padding: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 0 2px #1d2b53;
+    background-color: #1d2b53;
+    color: #ffffff;
+    line-height: 1.8;
+    word-break: keep-all;
+  }
+
+  .opening-commands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0 8px;
+  }
+
+  /* 村の画面。村の名前を上に、家を三つずつ二段に並べる */
+  .village {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "name name name"
+      "chief weapon buyer"
+      "inn book exit";
+    gap: 12px min(24px, 4vw);
+  }
+
+  /* 出発のお城は、王さまと宿屋と出口だけを、一段に並べる */
+  .village.castle {
+    grid-template-areas:
+      "name name name"
+      "king inn exit";
+  }
+
+  #village-name { grid-area: name; }
+  #king { grid-area: king; }
+  #chief { grid-area: chief; }
+  #weapon-shop { grid-area: weapon; }
+  #buyer { grid-area: buyer; }
+  #inn { grid-area: inn; }
+  #book-shop { grid-area: book; }
+  #exit { grid-area: exit; }
+
+  /* 村の名前は、まん中に、紺の字で */
+  #village-name {
+    margin: 8px 0;
+    text-align: center;
+    font-size: min(28px, 6vw);
+    color: #1d2b53;
+  }
+
+  /* 家の形のボタン。未來が描いた家の絵を敷いて、壁のところに、名前を縦に書く */
+  .house {
+    aspect-ratio: 4 / 5;
+    padding: 50% 0 0; /* 屋根の高さだけ、字を下げる */
+    color: #3b2a1a;
+    background: url("images/house.png") center / 100% 100% no-repeat;
+    border: none;
+    box-shadow: none;
+    font-size: min(20px, 4vw);
+    font-weight: bold;
+
+    span {
+      display: inline-block;
+      writing-mode: vertical-rl; /* 縦書き */
+    }
+  }
+
+  #village-message {
+    font-weight: bold;
+    word-break: keep-all;
+  }
+
+  #ending-screen {
+    text-align: center;
+  }
+
+  /* 冒険の記録は、あらすじと同じ紺の窓に、左に寄せて書く */
+  #ending-record {
+    white-space: pre-line; /* 改行のとおりに、行を分ける */
+    text-align: left;
+  }
+
+  /* 最後の称号は、題名と同じ金色の字に、こげ茶の影 */
+  .hero-title {
+    font-size: min(24px, 5vw);
+    font-weight: bold;
+    color: #d4a017;
+    text-shadow: 2px 2px 0 #5a3e00;
+  }
+
+  footer {
+    font-size: 13px;
+    color: #555555;
+  }
+}
+
+/* 道具のレイヤー。hidden を付けた場所は、base でどんな display を決めてあっても隠す */
+@layer utility {
+  [hidden] {
+    display: none;
+  }
+}
