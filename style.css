@@ -37,7 +37,7 @@
 /* 画面の見た目 */
 @layer base {
   /* すばやく二回触っても、画面を大きくしない（二本の指で広げる拡大は、そのままできる）。
-     html に書くと、ページの中のどこを触っても効く */
+     html に書くと、ページの中のどこを触っても効く。iPhone の Safari は、これだけでは止まらないので、haruka.rb の stop_double_tap_zoom も使う */
   html {
     touch-action: manipulation;
   }

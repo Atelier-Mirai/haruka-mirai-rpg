@@ -158,6 +158,24 @@ def on_key(&action)
   end
 end
 
+# すばやく二回触っても、画面を大きくしない。二本の指で広げる拡大は、そのままできる
+# iPhone の Safari は、CSS の touch-action だけでは、地図や文の上の二回目で拡大してしまう。
+# そこで、前に指を離してから 0.35 秒たたないうちに、また指を離したら、ブラウザの決まった動き（拡大）を止める。
+# 止めると、ボタンの「押された」も起きなくなるので、押せるボタンの上なら、代わりに押す（click）。
+# event[:timeStamp] は、ページを開いてからの時間（ミリ秒）。closest("button") は、触った場所を囲むボタン（なければ JS::Null）
+def stop_double_tap_zoom
+  last = -1000
+  JS.global[:document].addEventListener("touchend") do |event|
+    now = event[:timeStamp].to_f
+    if now - last <= 350
+      event.preventDefault
+      button = event[:target].closest("button")
+      button.click if button != JS::Null && button[:disabled] == JS::False
+    end
+    last = now
+  end
+end
+
 # id の場所を、見せる（true）か、隠す（false）
 # HTML の hidden を付けたり外したりする。地図・村・戦いの画面の切り替えは、全部これで行う
 def visible(id, on)

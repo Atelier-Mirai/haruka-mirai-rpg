@@ -195,6 +195,9 @@ end
 # ゲームを始める
 # ---------------------------------------------------------------
 
+# すばやく二回触っても、画面が大きくならないようにする（haruka.rb の stop_double_tap_zoom）
+stop_double_tap_zoom
+
 # ここから、ゲームが始まる。
 # 絵を全部読み込んでから、オープニングの画面を見せ、ボタンを押せるようにする（STAGE_IMAGES は battle.rb）
 load_images(STAGE_IMAGES) do

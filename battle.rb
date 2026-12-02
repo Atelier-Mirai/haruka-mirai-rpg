@@ -11,6 +11,7 @@
 #     → finish_turn … 勇者が先だったなら、ここで魔物が動く。勝ち負けを調べて（check_end）、画面を写し直す
 #   攻撃の呪文だけは、光が魔物まで飛んでいくのを待ってから当たる（shoot_light）。
 #   光が飛んでいるあいだ（@moving が true のあいだ）は、ボタンを押せない。
+#   戦いの始まりに、魔物が場面の左からすべり込んでくるあいだ（appear_enemy）も、同じようにボタンを押せない。
 #
 # ■ 勝ち負け
 #   勝ったら win_battle（経験値・ゴールド・ときどき落とし物・勝利の旋律）、負けたら lose_battle（ゴールドを半分落とす）。
@@ -34,6 +35,7 @@ ENEMY_X = 30       # 魔物を描く場所（左）
 LIGHT_Y = 96       # 光が飛ぶ高さ（剣の高さ）。キャンバスの上の端から何 px か
 LIGHT_SPEED = 8    # 光が一コマで進む px
 ENDING_WAIT = 180  # 大魔王を倒してから、エンディングまで待つコマの数（一秒に 60 コマくらいで、3 秒）
+APPEAR_FRAMES = 45 # 魔物が出てくるのにかけるコマの数（0.75 秒くらい）。そのあいだは、ボタンを押せない
 
 # 戦いの場面で使う絵。png は、未來がお絵描きソフトで描いた絵。svg は、遙香が描いた絵（形と色を文字で書いた絵なので、テキストエディタで開くと読める）
 # game.rb のいちばん下の load_images が、ゲームを始める前に、全部読み込んでおく
@@ -54,12 +56,11 @@ STAGE_IMAGES = [
 #   @enemy    … 戦っている魔物
 #   @turn     … 何ターン目か
 #   @fighting … 戦いの途中か（勝ち負けが決まると false）
-#   @moving   … 光が飛んでいる途中か
+#   @moving   … 光が飛んでいる途中か、魔物が出てくる途中か（appear_enemy）
 def start_battle(id)
   @enemy = Monster.new(id)
   @turn = 0
   @fighting = true
-  @moving = false
   clear("log")
   clear("spell")
   @hero.skills.each do |skill|
@@ -73,7 +74,30 @@ def start_battle(id)
   else
     show("message", "#{@enemy.name}が あらわれた！")
   end
+  appear_enemy
+end
+
+# 魔物が、場面の左の外から、いつもの場所（ENEMY_X）まで、すべり込んでくる。
+# 出てくるあいだ（APPEAR_FRAMES コマ）は、@moving を true にして、戦いのボタンを押せなくする。
+# 地図で矢印のボタンを続けて押していても、その指で、ちょうど同じ場所の「にげる」を押してしまわないように。
+# rest は、残りの割合（1.0 から 0.0 へ減る）。残りを二回かけて動かすと、はじめは速く、着く直前ほどゆっくりになる
+def appear_enemy
+  @moving = true
+  @enemy_x = -112  # 絵の幅だけ、場面の左の外
   update_screen
+  frames = 0
+  every_frame do
+    frames += 1
+    rest = 1.0 - frames.to_f / APPEAR_FRAMES
+    @enemy_x = ENEMY_X - (ENEMY_X + 112) * rest * rest
+    if frames == APPEAR_FRAMES
+      @moving = false
+      update_screen
+    else
+      draw_stage
+    end
+    frames < APPEAR_FRAMES
+  end
 end
 
 # 戦いの場面を、キャンバスに描く。背景 → 勇者 → 魔物の順に、上へ重ねて描く
@@ -85,7 +109,7 @@ def draw_stage
     paint("stage", 0, 0, STAGE_WIDTH, STAGE_HEIGHT, "#dff0c8")
   end
   draw_image("stage", "images/mirai.svg", HERO_X, 38, 112, 124)
-  draw_image("stage", @enemy.image, ENEMY_X, 38, 112, 124) if @enemy.alive?
+  draw_image("stage", @enemy.image, @enemy_x, 38, 112, 124) if @enemy.alive?
 end
 
 # 呪文の選択欄で、いま選ばれている呪文。一つも覚えていなければ nil
