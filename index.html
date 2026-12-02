@@ -77,10 +77,10 @@
       <small>しばらく待っても「はじめから」が押せないときは、index.html をダブルクリックで開いていないか見てください。このページは、ローカルサーバーを起動してから開くと動きます（やり方は README.md の「手元で動かす」）。</small><!-- /release-only --></p>
   </section>
 
-  <!-- 地図の画面。<pre> は、文字を書いたとおりに並べる要素。絵文字の地図を、改行のとおりに並べるのに使う。
+  <!-- 地図の画面。地図は、一マスずつの <span> を、CSS の grid で 12 列に並べる（field.rb の draw_map）。
        下は、左のお知らせ（info）と、右のボタン（controls）の二列。その下に、回復の呪文と薬の欄（actions） -->
   <section id="map-screen" hidden>
-    <pre id="map" class="map"></pre>
+    <div id="map" class="map"></div>
     <div class="panel">
       <div class="info">
         <p id="place"></p>

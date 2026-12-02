@@ -80,6 +80,13 @@ def add_log(id, text)
   JS.global[:document].getElementById(id).appendChild(item)
 end
 
+# id の場所の最後に、一マス（<span>）足す。地図のマスを並べるのに使う。何列で折り返すかは、CSS の grid（style.css の .map）で決める
+def add_cell(id, text)
+  cell = JS.global[:document].createElement("span")
+  cell[:textContent] = text.to_s
+  JS.global[:document].getElementById(id).appendChild(cell)
+end
+
 # id の中身を、空にする
 def clear(id)
   JS.global[:document].getElementById(id)[:textContent] = ""

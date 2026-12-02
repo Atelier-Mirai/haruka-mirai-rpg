@@ -107,23 +107,21 @@ def update_distances
 end
 
 # 地図を描く。勇者のまわりの VIEW × VIEW マスだけ。勇者が歩くと、見える範囲もついてくる
-# 一行ずつ絵文字をつないで、行の終わりに改行 "\n" を入れた、一つの文字列にして表示する。
+# 一マスずつ、絵文字を <span> にして並べる。12 マスで次の行へ折り返すのは、CSS の grid（style.css の .map）。
 # 勇者のいるマスには、地形のかわりに 🚶 を描く
 def draw_map
   top = view_start(@row, @map.length)
   left = view_start(@col, @map[0].length)
-  text = ""
+  clear("map")
   (top..top + VIEW - 1).each do |row|
     (left..left + VIEW - 1).each do |col|
       if row == @row && col == @col
-        text += "🚶"
+        add_cell("map", "🚶")
       else
-        text += @map[row][col]
+        add_cell("map", @map[row][col])
       end
     end
-    text += "\n"
   end
-  show("map", text)
 end
 
 # 地図の画面に、今の状態を写す。歩いたり、何かを手に入れたりするたびに呼ぶ

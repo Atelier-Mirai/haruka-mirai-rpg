@@ -15,7 +15,9 @@
   ■ スマートフォンでも遊べるように
     地図の字は min(38px, 5vw) の大きさで描く。1vw は画面の幅の 100 分の 1。
     min は、二つのうち小さいほう。広い画面では 38px、狭い画面では幅に合わせて小さくなる。
-    十字のボタン（.pad）を置き、button の touch-action で、ボタンを続けて押しても画面が拡大されないようにしてある。
+    地図は grid で、同じ幅のマスを 12 列並べ、絵文字をマスのまん中に置く。どのブラウザでも、幅いっぱいに並ぶ。
+    十字のボタン（.pad）を置き、html の touch-action で、すばやく二回触っても画面が拡大されないようにしてある。
+    選択欄の字は 16px より小さくしない。iPhone は、字の小さい選択欄を触ると、画面を拡大するから。
 
   ■ RPG らしい見た目
     題名は金色の字とこげ茶の影、ボタンと戦いの欄は紺の地と白い枠。
@@ -34,6 +36,12 @@
 
 /* 画面の見た目 */
 @layer base {
+  /* すばやく二回触っても、画面を大きくしない（二本の指で広げる拡大は、そのままできる）。
+     html に書くと、ページの中のどこを触っても効く */
+  html {
+    touch-action: manipulation;
+  }
+
   body {
     font-family: sans-serif;
     max-width: 640px;
@@ -132,7 +140,6 @@
     border: 2px solid #ffffff;
     border-radius: 8px;
     box-shadow: 0 0 0 2px #1d2b53;
-    touch-action: manipulation; /* すばやく二回触っても、画面を大きくしない */
   }
 
   /* 押せないボタンは、色を薄くする */
@@ -193,6 +200,9 @@
     select {
       min-width: 0;
       padding: 8px 4px;
+    }
+
+    button {
       font-size: min(16px, 4vw);
     }
   }
@@ -201,17 +211,20 @@
   #attack, #spell, #medicine, #back { grid-column: 1; }
   #escape, #cast, #use { grid-column: 2; }
 
+  /* 地図。同じ幅のマスを 12 列並べ、絵文字を、それぞれのマスのまん中に置く */
   .map {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    place-items: center;
     font-size: min(38px, 5vw); /* 12 マスを、画面の幅に合わせた大きさで描く */
     line-height: 1.2;
-    text-align-last: justify;      /* 一行の絵文字を、幅いっぱいに並べる */
-    text-justify: inter-character; /* 字と字のあいだを、同じだけ空ける */
-    background-color: #ffffff;
+    margin: 16px 0;
     padding: 8px;
+    background-color: #ffffff;
   }
 
   select {
-    font-size: 16px;
+    font-size: 16px; /* 16px より小さくしない。iPhone は、字の小さい選択欄を触ると、画面を大きくする */
     padding: 6px;
     border: 2px solid #1d2b53;
     border-radius: 8px;
@@ -272,6 +285,7 @@
 
     button {
       height: 48px;
+      padding: 0; /* 狭い画面ではボタンが細くなるので、内側の余白をなくして、矢印をまん中に置く */
     }
   }
 
